@@ -1,26 +1,468 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Light theme colors */
+  --color-fitness-blue: #3b82f6;
+  --color-fitness-green: #10b981;
+  --color-fitness-orange: #f59e0b;
+  --color-fitness-purple: #8b5cf6;
+  --color-fitness-red: #ef4444;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  /* Dark theme colors */
+  --color-fitness-blue: #60a5fa;
+  --color-fitness-green: #34d399;
+  --color-fitness-orange: #fbbf24;
+  --color-fitness-purple: #a78bfa;
+  --color-fitness-red: #f87171;
+  
+  /* Background colors for dark mode */
+  --bg-primary: #111827;
+  --bg-secondary: #1f2937;
+  --bg-card: #374151;
+  --text-primary: #f9fafb;
+  --text-secondary: #e5e7eb;
+  --text-muted: #9ca3af;
+  --border-color: #4b5563;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply text-gray-900 bg-white;
+  }
+  
+  /* DARK MODE STYLES */
+  .dark body {
+    @apply bg-gray-900 text-gray-100;
+  }
+  
+  .dark .bg-white {
+    @apply bg-gray-800 !important;
+  }
+  
+  .dark .text-gray-800,
+  .dark .text-gray-900 {
+    color: var(--text-primary) !important;
+  }
+  
+  .dark .text-gray-700 {
+    color: var(--text-secondary) !important;
+  }
+  
+  .dark .text-gray-600 {
+    color: var(--text-muted) !important;
+  }
+  
+  .dark .border-gray-200,
+  .dark .border-gray-300 {
+    border-color: var(--border-color) !important;
+  }
+  
+  .dark .bg-gray-50,
+  .dark .bg-gray-100 {
+    background-color: var(--bg-secondary) !important;
+  }
+  
+  input, select, textarea {
+    @apply outline-none;
+  }
+  
+  /* Light mode placeholders */
+  ::placeholder {
+    color: #6b7280 !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .btn-primary {
+    @apply px-6 py-2 bg-fitness-blue text-white rounded-lg hover:bg-blue-600 transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .dark .btn-primary {
+    @apply hover:bg-blue-700;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors font-medium;
+  }
+  
+  .dark .btn-secondary {
+    @apply border-gray-600 text-gray-300 hover:bg-gray-800;
+  }
+  
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-200 p-6;
+  }
+  
+  .dark .card {
+    @apply bg-gray-800 border-gray-700;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-fitness-blue focus:border-transparent bg-white text-gray-900;
+  }
+  
+  .dark .input-field {
+    @apply border-gray-700 focus:ring-blue-500 bg-gray-800 text-white;
+  }
+  
+  .badge {
+    @apply px-3 py-1 rounded-full text-xs font-medium;
+  }
+  
+  .badge-primary {
+    @apply bg-blue-100 text-blue-800;
+  }
+  
+  .dark .badge-primary {
+    @apply bg-blue-900/30 text-blue-300;
+  }
+  
+  .badge-success {
+    @apply bg-green-100 text-green-800;
+  }
+  
+  .dark .badge-success {
+    @apply bg-green-900/30 text-green-300;
+  }
+  
+  .badge-warning {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+  
+  .dark .badge-warning {
+    @apply bg-yellow-900/30 text-yellow-300;
+  }
+  
+  .badge-danger {
+    @apply bg-red-100 text-red-800;
+  }
+  
+  .dark .badge-danger {
+    @apply bg-red-900/30 text-red-300;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+.dark ::-webkit-scrollbar-track {
+  @apply bg-gray-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-400 rounded-full;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-gray-600;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-500;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-500;
+}
+
+/* Loading animations */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Fitness color utility classes */
+.text-fitness-blue {
+  color: var(--color-fitness-blue);
+}
+
+.text-fitness-green {
+  color: var(--color-fitness-green);
+}
+
+.text-fitness-orange {
+  color: var(--color-fitness-orange);
+}
+
+.text-fitness-purple {
+  color: var(--color-fitness-purple);
+}
+
+.text-fitness-red {
+  color: var(--color-fitness-red);
+}
+
+.bg-fitness-blue {
+  background-color: var(--color-fitness-blue);
+}
+
+.bg-fitness-green {
+  background-color: var(--color-fitness-green);
+}
+
+.bg-fitness-orange {
+  background-color: var(--color-fitness-orange);
+}
+
+.bg-fitness-purple {
+  background-color: var(--color-fitness-purple);
+}
+
+.bg-fitness-red {
+  background-color: var(--color-fitness-red);
+}
+
+.border-fitness-blue {
+  border-color: var(--color-fitness-blue);
+}
+
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+input, select, textarea, button {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+/* ============== FIXED FORM ELEMENTS ============== */
+
+/* Remove ALL default dropdown arrows first */
+select {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  background-image: none !important;
+  padding-right: 1rem !important;
+}
+
+/* FIX: Remove duplicate arrows */
+select::-ms-expand {
+  display: none !important;
+}
+
+/* Light mode select - SINGLE custom arrow */
+select:not(.no-custom-arrow) {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e") !important;
+  background-position: right 0.75rem center !important;
+  background-repeat: no-repeat !important;
+  background-size: 1.25em 1.25em !important;
+  padding-right: 2.5rem !important;
+}
+
+/* Dark mode select - SINGLE custom arrow */
+.dark select:not(.no-custom-arrow) {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e") !important;
+  background-position: right 0.75rem center !important;
+  background-repeat: no-repeat !important;
+  background-size: 1.25em 1.25em !important;
+  padding-right: 2.5rem !important;
+}
+
+/* FIX: All form elements in dark mode */
+.dark input:not([type="checkbox"]):not([type="radio"]),
+.dark textarea,
+.dark select {
+  color: #ffffff !important;
+  background-color: #1f2937 !important;
+  border-color: #4b5563 !important;
+}
+
+/* Placeholders */
+.dark ::placeholder {
+  color: #d1d5db !important;
+  opacity: 0.8 !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder,
+.dark select::placeholder {
+  color: #d1d5db !important;
+  opacity: 0.8 !important;
+}
+
+/* Number inputs - remove spinners */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* ============== OPTION 1: SIMPLE FIX (Works in most browsers) ============== */
+/* Date and Time inputs - SIMPLE VERSION */
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="month"],
+input[type="week"] {
+  position: relative;
+  min-height: 42px;
+}
+
+/* Light mode date/time icons */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.6;
+  filter: brightness(0); /* Black icon in light mode */
+}
+
+/* Dark mode date/time icons - WHITE */
+.dark input[type="date"]::-webkit-calendar-picker-indicator,
+.dark input[type="time"]::-webkit-calendar-picker-indicator,
+.dark input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: brightness(0) invert(1) !important; /* WHITE icon */
+  opacity: 0.9 !important;
+}
+
+/* Ensure proper styling */
+.dark input[type="date"],
+.dark input[type="time"],
+.dark input[type="datetime-local"],
+.dark input[type="month"],
+.dark input[type="week"] {
+  color: #ffffff !important;
+  background-color: #1f2937 !important;
+  border-color: #4b5563 !important;
+}
+
+/* ============== OPTION 2: CUSTOM DATE/TIME INPUTS (More reliable) ============== */
+/* Add this class to your date/time inputs if Option 1 doesn't work */
+.custom-date-input {
+  position: relative;
+}
+
+/* Hide native picker and show custom icon */
+.custom-date-input input[type="date"],
+.custom-date-input input[type="time"],
+.custom-date-input input[type="datetime-local"] {
+  padding-right: 2.5rem;
+}
+
+.custom-date-input::after {
+  content: "";
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.25em;
+  height: 1.25em;
+  pointer-events: none;
+}
+
+/* Date icon */
+.custom-date-input.date::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.dark .custom-date-input.date::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23ffffff'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z'/%3E%3C/svg%3E");
+}
+
+/* Time icon */
+.custom-date-input.time::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.dark .custom-date-input.time::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23ffffff'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'/%3E%3C/svg%3E");
+}
+
+/* Autofill fixes */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: #374151;
+  -webkit-box-shadow: 0 0 0px 1000px #ffffff inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:hover, 
+.dark input:-webkit-autofill:focus,
+.dark textarea:-webkit-autofill,
+.dark textarea:-webkit-autofill:hover,
+.dark textarea:-webkit-autofill:focus,
+.dark select:-webkit-autofill,
+.dark select:-webkit-autofill:hover,
+.dark select:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff !important;
+  -webkit-box-shadow: 0 0 0px 1000px #1f2937 inset !important;
+}
+
+/* Select dropdown options */
+select option {
+  background-color: white;
+  color: #374151;
+}
+
+.dark select option {
+  background-color: #1f2937;
+  color: #e5e7eb;
+}
+
+/* Color scheme for date/time dropdowns */
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"] {
+  color-scheme: light;
+}
+
+.dark input[type="date"],
+.dark input[type="time"],
+.dark input[type="datetime-local"] {
+  color-scheme: dark;
+}
+
+/* ============== FALLBACK: If picker still doesn't work ============== */
+/* Try adding this to your HTML for date inputs: */
+/*
+<div class="custom-date-input date relative">
+  <input type="date" class="input-field w-full" />
+</div>
+
+<div class="custom-date-input time relative">
+  <input type="time" class="input-field w-full" />
+</div>
+*/
+
+/* Debug: Force show picker icons */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  padding: 0 !important;
+  margin: 0 !important;
 }
